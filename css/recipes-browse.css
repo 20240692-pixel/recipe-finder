@@ -1,0 +1,44 @@
+/* =====================================================
+   recipes-browse.css
+   Small additions for the JavaScript-rendered browse page.
+   Loaded after style.css and recipes-page.css.
+   ===================================================== */
+
+/* the hidden attribute must win over display rules from other files */
+#pageContent[hidden],
+.recipe-grid[hidden],
+.empty-results-box[hidden],
+.empty-results-box .btn[hidden] {
+    display: none !important;
+}
+
+/* recipes have no photo in storage, so show a course icon instead */
+.card-placeholder {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    font-size: 56px;
+    background: linear-gradient(135deg, var(--cream-deep), #f9f2e5);
+}
+
+.card-more {
+    justify-content: flex-start;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.card-desc {
+    overflow-wrap: anywhere;
+}
+
+.recipe-card h3 {
+    overflow-wrap: anywhere;
+}
+
+.btn-fav:focus-visible,
+.card-button:focus-visible,
+.search-button:focus-visible,
+.reset-button:focus-visible {
+    outline: 3px solid rgba(237, 91, 8, .35);
+    outline-offset: 2px;
+}
