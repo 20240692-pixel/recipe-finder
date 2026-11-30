@@ -7,59 +7,30 @@
   <title>Explore Recipes | RecipeFinder</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/recipes-page.css">
+  <link rel="stylesheet" href="css/recipes-browse.css">
 </head>
-<body data-role="user">
+<body>
 
-  <!-- ================= Prototype Role & State Switcher ================= -->
-  <div class="role-switcher-bar" role="region" aria-label="Prototype Role Switcher">
-    <div class="container role-switcher-inner">
-      <span class="role-proto-label">Phase 1 Prototype View:</span>
-      <div class="role-switcher-controls">
-        <label for="roleSelector">Navigation Role:</label>
-        <select id="roleSelector" onchange="document.body.setAttribute('data-role', this.value)">
-          <option value="guest">Guest</option>
-          <option value="user" selected>Regular User</option>
-          <option value="admin">Administrator</option>
-        </select>
-
-        <label class="empty-toggle-label" for="emptyStateToggle">
-          <input type="checkbox" id="emptyStateToggle" onchange="toggleEmptyPreview(this.checked)">
-          Preview "No Results" State
-        </label>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= Site Header ================= -->
-  <header class="site-header">
+  <!-- Header: js/nav.js builds the real navbar from the session role.
+       The links below are only a placeholder until nav.js is ready. -->
+  <header class="site-header" id="siteHeader">
     <div class="container navbar">
       <a class="brand" href="index.html" aria-label="RecipeFinder home">
         <span class="brand-icon" aria-hidden="true">🍴</span>
         <span class="brand-copy"><strong>Recipe<span>Finder</span></strong><small>Good Food • Happy Mood</small></span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a class="active" href="recipes.html" aria-current="page">Explore Recipes</a>
-        <a class="nav-user-only" href="favorites.html">Favorites <span class="fav-count-pill" id="navFavCount">3</span></a>
-        <a class="nav-admin-only" href="admin.html">Admin Dashboard</a>
-        <a class="nav-admin-only" href="add-edit-recipe.html">Add Recipe</a>
+        <a href="favorites.html">Favorites</a>
       </nav>
-
-      <div class="auth-links nav-guest-only">
-        <a class="btn btn-outline" href="login.html">Login</a>
-        <a class="btn btn-orange" href="signup.html">Sign Up</a>
-      </div>
-
-      <div class="auth-links nav-logged-in">
-        <a class="btn btn-outline" href="login.html">Logout</a>
-      </div>
     </div>
   </header>
 
-  <main>
-    <!-- ================= Search & Filter Bar Section ================= -->
+  <!-- Hidden until js/recipes.js confirms the logged-in user may see this page -->
+  <main id="pageContent" hidden>
+
     <section class="search-section container browse-search-section" aria-labelledby="filterHeading">
       <div class="browse-intro">
         <h1 id="filterHeading"><span class="leaf" aria-hidden="true">❧</span> Browse &amp; Search Recipes</h1>
@@ -71,7 +42,7 @@
           <label for="searchName" class="visible-field-label">Recipe Name</label>
           <div class="search-input">
             <span aria-hidden="true">⌕</span>
-            <input type="search" id="searchName" name="recipe_name" placeholder="e.g., Chicken Pasta, Pancakes...">
+            <input type="search" id="searchName" name="recipe_name" placeholder="e.g., Chicken Pasta, Pancakes..." maxlength="60">
           </div>
         </div>
 
@@ -79,7 +50,7 @@
           <label for="searchIngredient" class="visible-field-label">Ingredient</label>
           <div class="search-input">
             <span aria-hidden="true">🥕</span>
-            <input type="text" id="searchIngredient" name="ingredient" placeholder="e.g., Garlic, Berries, Feta...">
+            <input type="search" id="searchIngredient" name="ingredient" placeholder="e.g., Garlic, Berries, Feta..." maxlength="40">
           </div>
         </div>
 
@@ -97,131 +68,31 @@
 
         <div class="search-actions-group">
           <button class="btn btn-green search-button" type="submit">Filter</button>
-          <button class="btn btn-outline reset-button" type="reset" id="resetFiltersBtn">Reset</button>
+          <button class="btn btn-outline reset-button" type="reset" id="resetFiltersBtn">Clear Filters</button>
         </div>
       </form>
     </section>
 
-    <!-- ================= Complete Recipe Catalog ================= -->
     <section class="popular-section container">
       <div class="section-heading">
         <h2><span class="leaf" aria-hidden="true">❧</span> All Recipes Catalog</h2>
-        <span class="text-link" id="resultsCounter" aria-live="polite">Showing 4 Results</span>
+        <span class="text-link" id="resultsCounter" aria-live="polite"></span>
       </div>
 
-      <div class="recipe-grid" id="recipeGrid">
-        <!-- ================= Recipe 1: Pasta (Saved in Favorites) ================= -->
-        <article class="recipe-card" data-name="creamy chicken pasta" data-course="Main Course" data-ingredients="chicken breast penne pasta heavy cream garlic parmesan">
-          <a href="recipe-details.html#pasta" class="card-image">
-            <img src="images/chicken-pasta.jpg" alt="Creamy chicken pasta">
-          </a>
-          <div class="card-content">
-            <span class="tag tag-main">Main Course</span>
-            <h3>Creamy Chicken Pasta</h3>
-            <p class="card-id">ID: REC-101</p>
-            <p class="card-desc">Tender seared chicken tossed with penne pasta in a rich garlic parmesan cream sauce.</p>
-            <ul class="card-ingredients" aria-label="Key ingredients">
-              <li><span>Chicken Breast</span> <strong>300g</strong></li>
-              <li><span>Penne Pasta</span> <strong>250g</strong></li>
-              <li><span>Heavy Cream</span> <strong>1 cup</strong></li>
-            </ul>
-            <div class="card-actions">
-              <a class="card-button" href="recipe-details.html#pasta">View Recipe <span>→</span></a>
-              <button type="button" class="btn-fav is-saved nav-user-only" aria-pressed="true" onclick="toggleFavorite(this)">
-                ♥ Saved
-              </button>
-              <a class="card-button nav-admin-only" href="add-edit-recipe.html?id=REC-101">Edit</a>
-            </div>
-          </div>
-        </article>
+      <!-- Cards are created by js/recipes.js from the stored recipes -->
+      <div class="recipe-grid" id="recipeGrid"></div>
 
-        <!-- ================= Recipe 2: Pancakes (Saved in Favorites) ================= -->
-        <article class="recipe-card" data-name="fluffy pancakes" data-course="Dessert" data-ingredients="all-purpose flour milk eggs butter fresh berries maple syrup">
-          <a href="recipe-details.html#pancakes" class="card-image">
-            <img src="images/pancakes.jpg" alt="Fluffy pancakes topped with berries">
-          </a>
-          <div class="card-content">
-            <span class="tag tag-dessert">Dessert</span>
-            <h3>Fluffy Pancakes</h3>
-            <p class="card-id">ID: REC-102</p>
-            <p class="card-desc">Golden, airy buttermilk pancakes stacked high and topped with fresh berries and warm syrup.</p>
-            <ul class="card-ingredients" aria-label="Key ingredients">
-              <li><span>Flour</span> <strong>1.5 cups</strong></li>
-              <li><span>Whole Milk</span> <strong>1.25 cups</strong></li>
-              <li><span>Fresh Berries</span> <strong>1 cup</strong></li>
-            </ul>
-            <div class="card-actions">
-              <a class="card-button" href="recipe-details.html#pancakes">View Recipe <span>→</span></a>
-              <button type="button" class="btn-fav is-saved nav-user-only" aria-pressed="true" onclick="toggleFavorite(this)">
-                ♥ Saved
-              </button>
-              <a class="card-button nav-admin-only" href="add-edit-recipe.html?id=REC-102">Edit</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- ================= Recipe 3: Greek Salad (Saved in Favorites) ================= -->
-        <article class="recipe-card" data-name="greek salad" data-course="Appetizer" data-ingredients="cucumber tomatoes feta cheese kalamata olives olive oil">
-          <a href="recipe-details.html#salad" class="card-image">
-            <img src="images/greek-salad.jpg" alt="Fresh Greek salad">
-          </a>
-          <div class="card-content">
-            <span class="tag tag-appetizer">Appetizer</span>
-            <h3>Greek Salad</h3>
-            <p class="card-id">ID: REC-103</p>
-            <p class="card-desc">Crisp cucumbers, ripe tomatoes, Kalamata olives, and tangy feta dressed in oregano olive oil.</p>
-            <ul class="card-ingredients" aria-label="Key ingredients">
-              <li><span>Cucumber &amp; Tomatoes</span> <strong>2 cups</strong></li>
-              <li><span>Feta Cheese</span> <strong>100g</strong></li>
-              <li><span>Olive Oil</span> <strong>2 tbsp</strong></li>
-            </ul>
-            <div class="card-actions">
-              <a class="card-button" href="recipe-details.html#salad">View Recipe <span>→</span></a>
-              <button type="button" class="btn-fav is-saved nav-user-only" aria-pressed="true" onclick="toggleFavorite(this)">
-                ♥ Saved
-              </button>
-              <a class="card-button nav-admin-only" href="add-edit-recipe.html?id=REC-103">Edit</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- ================= Recipe 4: Chocolate Cake (Not Saved Yet - Default State) ================= -->
-        <article class="recipe-card" data-name="chocolate cake" data-course="Dessert" data-ingredients="dark cocoa powder flour sugar eggs butter chocolate ganache">
-          <a href="recipe-details.html#cake" class="card-image">
-            <img src="images/chocolate-cake.jpg" alt="Chocolate cake slice">
-          </a>
-          <div class="card-content">
-            <span class="tag tag-dessert">Dessert</span>
-            <h3>Chocolate Cake</h3>
-            <p class="card-id">ID: REC-104</p>
-            <p class="card-desc">Decadent moist double-layer dark chocolate cake coated in smooth fudge ganache.</p>
-            <ul class="card-ingredients" aria-label="Key ingredients">
-              <li><span>Cocoa Powder</span> <strong>0.75 cup</strong></li>
-              <li><span>All-Purpose Flour</span> <strong>1.75 cups</strong></li>
-              <li><span>Dark Chocolate</span> <strong>150g</strong></li>
-            </ul>
-            <div class="card-actions">
-              <a class="card-button" href="recipe-details.html#cake">View Recipe <span>→</span></a>
-              <button type="button" class="btn-fav nav-user-only" aria-pressed="false" onclick="toggleFavorite(this)">
-                ♡ Favorite
-              </button>
-              <a class="card-button nav-admin-only" href="add-edit-recipe.html?id=REC-104">Edit</a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- ================= Required Empty / No-Results State ================= -->
-      <div class="empty-results-box" id="emptyResultsBox" hidden aria-live="polite">
+      <div class="empty-results-box" id="emptyResultsBox" hidden>
         <div class="empty-results-icon" aria-hidden="true">🍲</div>
-        <h3>No Matching Recipes Found</h3>
-        <p>We couldn't find any recipes matching your search criteria. Try clearing your filters or searching for another ingredient.</p>
-        <button type="button" class="btn btn-orange" onclick="resetRecipeSearch()">Reset All Filters</button>
+        <h3 id="emptyTitle">No Matching Recipes Found</h3>
+        <p id="emptyText">We couldn't find any recipes matching your search criteria. Try clearing your filters or searching for another ingredient.</p>
+        <button type="button" class="btn btn-orange" id="emptyResetBtn">Clear All Filters</button>
       </div>
+
+      <p class="sr-only" id="favStatus" role="status" aria-live="polite"></p>
     </section>
   </main>
 
-  <!-- ================= Site Footer ================= -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <a class="brand footer-brand" href="index.html">
@@ -253,124 +124,9 @@
     <div class="container copyright">© 2026 RecipeFinder. All rights reserved.</div>
   </footer>
 
- <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    if (menuToggle) {
-      menuToggle.addEventListener('click', () => {
-        const isOpen = navLinks.classList.toggle('show');
-        menuToggle.setAttribute('aria-expanded', String(isOpen));
-      });
-    }
-
-    const searchForm = document.getElementById('recipeSearchForm');
-    const searchNameInput = document.getElementById('searchName');
-    const searchIngInput = document.getElementById('searchIngredient');
-    const searchCourseSelect = document.getElementById('searchCourse');
-    const resetBtn = document.getElementById('resetFiltersBtn');
-    const recipeCards = document.querySelectorAll('#recipeGrid .recipe-card');
-    const recipeGrid = document.getElementById('recipeGrid');
-    const emptyBox = document.getElementById('emptyResultsBox');
-    const resultsCounter = document.getElementById('resultsCounter');
-    const emptyToggle = document.getElementById('emptyStateToggle');
-
-    function filterRecipes() {
-      const nameVal = searchNameInput.value.trim().toLowerCase();
-      const ingVal = searchIngInput.value.trim().toLowerCase();
-      const courseVal = searchCourseSelect.value.trim().toLowerCase();
-      let count = 0;
-
-      recipeCards.forEach(card => {
-        const cardTitle = (card.querySelector('h3')?.textContent || '').toLowerCase();
-        const cardId = (card.querySelector('.card-id')?.textContent || '').toLowerCase();
-        const cardDesc = (card.querySelector('.card-desc')?.textContent || '').toLowerCase();
-        const cardIngText = (card.querySelector('.card-ingredients')?.textContent || '').toLowerCase();
-        const dataName = (card.dataset.name || '').toLowerCase();
-        const dataIng = (card.dataset.ingredients || '').toLowerCase();
-        const dataCourse = (card.dataset.course || '').toLowerCase();
-
-        // Match Recipe Name (checks title, data-name, ID, and description)
-        const matchName = !nameVal || 
-          cardTitle.includes(nameVal) || 
-          dataName.includes(nameVal) || 
-          cardId.includes(nameVal) ||
-          cardDesc.includes(nameVal);
-
-        // Match Ingredient (checks ingredient list text, data-ingredients, and description)
-        const matchIng = !ingVal || 
-          cardIngText.includes(ingVal) || 
-          dataIng.includes(ingVal) || 
-          cardDesc.includes(ingVal) ||
-          cardTitle.includes(ingVal);
-
-        // Match Course dropdown
-        const matchCourse = !courseVal || dataCourse === courseVal;
-
-        if (matchName && matchIng && matchCourse) {
-          card.hidden = false;
-          card.style.display = '';
-          count++;
-        } else {
-          card.hidden = true;
-          card.style.display = 'none';
-        }
-      });
-
-      recipeGrid.hidden = (count === 0);
-      recipeGrid.style.display = (count === 0) ? 'none' : '';
-      emptyBox.hidden = (count > 0);
-      emptyBox.style.display = (count > 0) ? 'none' : 'block';
-      if (emptyToggle) emptyToggle.checked = (count === 0);
-      resultsCounter.textContent = `Showing ${count} Result${count === 1 ? '' : 's'}`;
-    }
-
-    // Filter both when clicking "Filter" AND live while typing/selecting
-    searchForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      filterRecipes();
-    });
-    searchNameInput.addEventListener('input', filterRecipes);
-    searchIngInput.addEventListener('input', filterRecipes);
-    searchCourseSelect.addEventListener('change', filterRecipes);
-
-    function resetRecipeSearch() {
-      searchForm.reset();
-      if (emptyToggle) emptyToggle.checked = false;
-      filterRecipes();
-    }
-
-    resetBtn.addEventListener('click', () => {
-      setTimeout(resetRecipeSearch, 0);
-    });
-
-    function toggleEmptyPreview(showEmpty) {
-      if (showEmpty) {
-        recipeGrid.hidden = true;
-        recipeGrid.style.display = 'none';
-        emptyBox.hidden = false;
-        emptyBox.style.display = 'block';
-        resultsCounter.textContent = 'Showing 0 Results';
-      } else {
-        filterRecipes();
-      }
-    }
-
-    function toggleFavorite(btn) {
-      const isSaved = btn.classList.toggle('is-saved');
-      btn.setAttribute('aria-pressed', String(isSaved));
-      btn.textContent = isSaved ? '♥ Saved' : '♡ Favorite';
-      const savedCount = document.querySelectorAll('.btn-fav.is-saved').length;
-      const badge = document.getElementById('navFavCount');
-      if (badge) badge.textContent = savedCount;
-    }
-
-    // Support URL search queries coming from index.html (?q=...&course=...)
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('q')) searchNameInput.value = params.get('q');
-    if (params.get('recipe_name')) searchNameInput.value = params.get('recipe_name');
-    if (params.get('ingredient')) searchIngInput.value = params.get('ingredient');
-    if (params.get('course')) searchCourseSelect.value = params.get('course');
-    filterRecipes();
-  </script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/recipes.js"></script>
 </body>
 </html>
