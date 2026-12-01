@@ -28,7 +28,7 @@
         return null;
     }
 
-    // Page guard: a guest or an admin is sent away by requireRole.
+    // page guard: a guest or an admin is sent away by requireRole.
     function guardPasses() {
         var auth = getAuth();
         if (!auth) {
@@ -41,7 +41,7 @@
         return true;
     }
 
-    // The user id always comes from the session, never from the page or the URL.
+    // the user id always comes from the session, never from the page or the URL
     function currentUserId() {
         var auth = getAuth();
         if (!auth) { return null; }
