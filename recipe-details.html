@@ -1,314 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recipe Details - RecipeFinder</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ingredients and preparation steps for a RecipeFinder recipe.">
+  <title>Recipe Details | RecipeFinder</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/details-favorites.css">
 </head>
 <body>
 
-    <header class="site-header">
-        <div class="container navbar">
-            <a href="index.html" class="brand" aria-label="RecipeFinder home">
-                <span class="brand-icon" aria-hidden="true">🍴</span>
-                <span class="brand-copy">
-                    <strong>Recipe<span>Finder</span></strong>
-                    <small>Good Food &bull; Happy Mood</small>
-                </span>
-            </a>
+  <header class="site-header" id="siteHeader"></header>
 
-            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <!-- hidden until js/recipe-details.js confirms the logged-in user may see this page -->
+  <main class="popular-section container" id="pageContent" hidden>
 
-            <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-                <a href="index.html">Home</a>
-                <a href="recipes.html">Explore Recipes</a>
-                <a href="favorites.html">Favorites</a>
-            </nav>
+    <a class="text-link back-link" href="recipes.html">← Back to recipes</a>
 
-            <div class="auth-links">
-                <a class="btn btn-outline" href="login.html">Login</a>
-                <a class="btn btn-orange" href="signup.html">Sign Up</a>
-            </div>
+    <!-- shown when the id in the URL does not match any recipe -->
+    <div class="empty-results-box" id="notFoundBox" hidden>
+      <div class="empty-results-icon" aria-hidden="true">🍲</div>
+      <h3>Recipe Not Found</h3>
+      <p>This recipe does not exist or was deleted by an admin.</p>
+      <a class="btn btn-orange" href="recipes.html">Browse Recipes</a>
+    </div>
+
+    <article class="recipe-card detail-article" id="recipeArticle" hidden>
+      <div class="section-heading detail-heading-bar">
+        <div>
+          <span class="tag" id="recipeCourse"></span>
+          <h1 class="detail-title-text" id="recipeName"></h1>
+          <p class="detail-meta-text" id="recipeMeta"></p>
         </div>
-    </header>
-
-    <main class="popular-section container">
-
-        <article class="recipe-card detail-article" id="pasta" style="margin-bottom: 50px;">
-            <div class="section-heading detail-heading-bar">
-                <div>
-                    <span class="tag tag-main">Main Course</span>
-                    <h1 class="detail-title-text">Creamy Chicken Pasta</h1>
-                    <p class="detail-meta-text">Recipe ID: REC-101 &bull; Course: Main Course</p>
-                </div>
-                <div>
-                    <button type="button" class="btn btn-orange" onclick="addToFavorites('REC-101', 'Creamy Chicken Pasta', 'Main Course', 'images/chicken-pasta.jpg', 'tag tag-main')">
-                        <span aria-hidden="true">♥</span> Add to Favorites
-                    </button>
-                </div>
-            </div>
-
-            <div class="recipe-grid detail-layout-grid">
-                <aside class="ingredients-panel">
-                    <h2>Ingredients</h2>
-                    <ul class="ingredients-table-list">
-                        <li><span>Fettuccine Pasta</span> <strong>250g</strong></li>
-                        <li><span>Chicken Breast (diced)</span> <strong>300g</strong></li>
-                        <li><span>Heavy Cream</span> <strong>1 cup</strong></li>
-                        <li><span>Grated Parmesan</span> <strong>1/2 cup</strong></li>
-                        <li><span>Minced Garlic</span> <strong>3 cloves</strong></li>
-                        <li><span>Olive Oil</span> <strong>2 tbsp</strong></li>
-                    </ul>
-                </aside>
-
-                <section class="instructions-panel">
-                    <h2>Preparation Instructions</h2>
-                    <div class="card-image" style="height: 220px; border-radius: 12px; margin-bottom: 24px;">
-                        <img src="images/chicken-pasta.jpg" alt="Creamy Chicken Pasta" style="width:100%; height:100%; object-fit:cover; border-radius:12px;">
-                    </div>
-                    <div class="instruction-step-item">
-                        <h3>Step 1: Boil the Pasta</h3>
-                        <p>Bring a large pot of salted water to a boil. Cook fettuccine pasta until al dente, drain, and set aside.</p>
-                    </div>
-                    <div class="instruction-step-item">
-                        <h3>Step 2: Cook the Chicken</h3>
-                        <p>Heat olive oil in a skillet over medium-high heat. Sauté diced chicken until golden brown and cooked through.</p>
-                    </div>
-                    <div class="instruction-step-item">
-                        <h3>Step 3: Make the Cream Sauce</h3>
-                        <p>Add garlic and heavy cream, simmer gently, then stir in Parmesan cheese until smooth.</p>
-                    </div>
-                    <div class="instruction-step-item">
-                        <h3>Step 4: Combine & Serve</h3>
-                        <p>Toss pasta into the creamy sauce until coated and serve hot.</p>
-                    </div>
-                </section>
-            </div>
-        </article>
-
-        <article class="recipe-card detail-article" id="pancakes" style="margin-bottom: 50px;">
-            <div class="section-heading detail-heading-bar">
-                <div>
-                    <span class="tag tag-dessert">Dessert</span>
-                    <h1 class="detail-title-text">Fluffy Pancakes</h1>
-                    <p class="detail-meta-text">Recipe ID: REC-102 &bull; Course: Dessert</p>
-                </div>
-                <div>
-                    <button type="button" class="btn btn-orange" onclick="addToFavorites('REC-102', 'Fluffy Pancakes', 'Dessert', 'images/pancakes.jpg', 'tag tag-dessert')">
-                        <span aria-hidden="true">♥</span> Add to Favorites
-                    </button>
-                </div>
-            </div>
-
-            <div class="recipe-grid detail-layout-grid">
-                <aside class="ingredients-panel">
-                    <h2>Ingredients</h2>
-                    <ul class="ingredients-table-list">
-                        <li><span>All-Purpose Flour</span> <strong>1.5 cups</strong></li>
-                        <li><span>Baking Powder</span> <strong>3 tsp</strong></li>
-                        <li><span>Milk</span> <strong>1.25 cups</strong></li>
-                        <li><span>Egg</span> <strong>1 large</strong></li>
-                        <li><span>Melted Butter</span> <strong>3 tbsp</strong></li>
-                        <li><span>Sugar</span> <strong>2 tbsp</strong></li>
-                    </ul>
-                </aside>
-
-                <section class="instructions-panel">
-                    <h2>Preparation Instructions</h2>
-                    <div class="card-image" style="height: 220px; border-radius: 12px; margin-bottom: 24px;">
-                        <img src="images/pancakes.jpg" alt="Fluffy Pancakes" style="width:100%; height:100%; object-fit:cover; border-radius:12px;">
-                    </div>
-                    <div class="instruction-step-item">
-                        <h3>Step 1: Mix Dry Ingredients</h3>
-                        <p>Whisk flour, baking powder, sugar, and salt together in a large bowl.</p>
-                    </div>
-                    <div class="instruction-step-item">
-                        <h3>Step 2: Combine Wet Ingredients</h3>
-                        <p>In a separate bowl, whisk milk, egg, and melted butter.</p>
-                    </div>
-                    <div class="instruction-step-item">
-                        <h3>Step 3: Batter Mix</h3>
-                        <p>Pour wet mixture into dry ingredients and stir until just combined.</p>
-                    </div>
-                    <div class="instruction-step-item">
-                        <h3>Step 4: Cook</h3>
-                        <p>Pour batter onto a hot greased griddle, flip when bubbles form, and cook until golden.</p>
-                    </div>
-                </section>
-            </div>
-        </article>
-
-        <article class="recipe-card detail-article" id="salad" style="margin-bottom: 50px;">
-            <div class="section-heading detail-heading-bar">
-                <div>
-                    <span class="tag tag-appetizer">Appetizer</span>
-                    <h1 class="detail-title-text">Greek Salad</h1>
-                    <p class="detail-meta-text">Recipe ID: REC-103 &bull; Course: Appetizer</p>
-                </div>
-                <div>
-                    <button type="button" class="btn btn-orange" onclick="addToFavorites('REC-103', 'Greek Salad', 'Appetizer', 'images/greek-salad.jpg', 'tag tag-appetizer')">
-                        <span aria-hidden="true">♥</span> Add to Favorites
-                    </button>
-                </div>
-            </div>
-
-            <div class="recipe-grid detail-layout-grid">
-                <aside class="ingredients-panel">
-                    <h2>Ingredients</h2>
-                    <ul class="ingredients-table-list">
-                        <li><span>Cucumbers</span> <strong>2 chopped</strong></li>
-                        <li><span>Ripe Tomatoes</span> <strong>3 diced</strong></li>
-                        <li><span>Feta Cheese</span> <strong>100g block</strong></li>
-                        <li><span>Kalamata Olives</span> <strong>1/2 cup</strong></li>
-                        <li><span>Red Onion</span> <strong>1 small sliced</strong></li>
-                        <li><span>Olive Oil & Oregano</span> <strong>To taste</strong></li>
-                    </ul>
-                </aside>
-
-                <section class="instructions-panel">
-                    <h2>Preparation Instructions</h2>
-                    <div class="card-image" style="height: 220px; border-radius: 12px; margin-bottom: 24px;">
-                        <img src="images/greek-salad.jpg" alt="Greek Salad" style="width:100%; height:100%; object-fit:cover; border-radius:12px;">
-                    </div>
-                    <div class="instruction-step-item">
-                        <h3>Step 1: Prep Vegetables</h3>
-                        <p>Chop cucumbers, tomatoes, and red onion into bite-sized pieces and place in a bowl.</p>
-                    </div>
-                    <div class="instruction-step-item">
-                        <h3>Step 2: Add Accents</h3>
-                        <p>Add Kalamata olives and top with a block or crumbled pieces of feta cheese.</p>
-                    </div>
-                    <div class="instruction-step-item">
-                        <h3>Step 3: Dress & Serve</h3>
-                        <p>Drizzle generously with extra virgin olive oil and sprinkle with dried oregano.</p>
-                    </div>
-                </section>
-            </div>
-        </article>
-
-        <article class="recipe-card detail-article" id="cake" style="margin-bottom: 50px;">
-            <div class="section-heading detail-heading-bar">
-                <div>
-                    <span class="tag tag-dessert">Dessert</span>
-                    <h1 class="detail-title-text">Chocolate Cake</h1>
-                    <p class="detail-meta-text">Recipe ID: REC-104 &bull; Course: Dessert</p>
-                </div>
-                <div>
-                    <button type="button" class="btn btn-orange" onclick="addToFavorites('REC-104', 'Chocolate Cake', 'Dessert', 'images/chocolate-cake.jpg', 'tag tag-dessert')">
-                        <span aria-hidden="true">♥</span> Add to Favorites
-                    </button>
-                </div>
-            </div>
-
-            <div class="recipe-grid detail-layout-grid">
-                <aside class="ingredients-panel">
-                    <h2>Ingredients</h2>
-                    <ul class="ingredients-table-list">
-                        <li><span>All-Purpose Flour</span> <strong>2 cups</strong></li>
-                        <li><span>Cocoa Powder</span> <strong>3/4 cup</strong></li>
-                        <li><span>Granulated Sugar</span> <strong>2 cups</strong></li>
-                        <li><span>Eggs</span> <strong>2 large</strong></li>
-                        <li><span>Warm Milk</span> <strong>1 cup</strong></li>
-                        <li><span>Vegetable Oil</span> <strong>1/2 cup</strong></li>
-                    </ul>
-                </aside>
-
-                <section class="instructions-panel">
-                    <h2>Preparation Instructions</h2>
-                    <div class="card-image" style="height: 220px; border-radius: 12px; margin-bottom: 24px;">
-                        <img src="images/chocolate-cake.jpg" alt="Chocolate Cake" style="width:100%; height:100%; object-fit:cover; border-radius:12px;">
-                    </div>
-                    <div class="instruction-step-item">
-                        <h3>Step 1: Preheat Oven</h3>
-                        <p>Preheat oven to 180°C (350°F) and grease and flour two round baking pans.</p>
-                    </div>
-                    <div class="instruction-step-item">
-                        <h3>Step 2: Mix Dry Ingredients</h3>
-                        <p>Whisk flour, cocoa powder, sugar, baking soda, and salt in a large bowl.</p>
-                    </div>
-                    <div class="instruction-step-item">
-                        <h3>Step 3: Add Wet Ingredients</h3>
-                        <p>Add eggs, milk, and oil; beat on medium speed until smooth.</p>
-                    </div>
-                    <div class="instruction-step-item">
-                        <h3>Step 4: Bake</h3>
-                        <p>Pour into pans and bake for 30 to 35 minutes until a toothpick inserted comes out clean.</p>
-                    </div>
-                </section>
-            </div>
-        </article>
-
-    </main>
-
-    <footer class="site-footer">
-        <div class="container footer-grid">
-            <a class="brand footer-brand" href="index.html">
-                <span class="brand-icon" aria-hidden="true">🍴</span>
-                <span class="brand-copy">
-                    <strong>Recipe<span>Finder</span></strong>
-                    <small>Good Food &bull; Happy Mood</small>
-                </span>
-            </a>
-            <p class="footer-about">RecipeFinder is your go-to place for delicious and easy-to-make recipes. Discover, cook, and enjoy the best food experiences.</p>
-            <div>
-                <h3>Quick Links</h3>
-                <a href="index.html">Home</a>
-                <a href="recipes.html">Explore Recipes</a>
-                <a href="favorites.html">Favorites</a>
-            </div>
-            <div>
-                <h3>About Us</h3>
-                <a href="#about">Our Story</a>
-                <a href="#contact">Contact Us</a>
-                <a href="#faq">FAQ</a>
-            </div>
-            <div>
-                <h3>Follow Us</h3>
-                <div class="social-links">
-                    <a href="#facebook" aria-label="Facebook">f</a>
-                    <a href="#instagram" aria-label="Instagram">◎</a>
-                    <a href="#youtube" aria-label="YouTube">▶</a>
-                </div>
-            </div>
+        <div class="detail-actions">
+          <button type="button" class="btn btn-orange" id="favoriteBtn"></button>
         </div>
-        <div class="container copyright">
-            <p>&copy; 2026 RecipeFinder. All rights reserved.</p>
+      </div>
+
+      <div class="recipe-grid detail-layout-grid">
+        <aside class="ingredients-panel">
+          <h2>Ingredients</h2>
+          <ul class="ingredients-table-list" id="ingredientList"></ul>
+        </aside>
+
+        <section class="instructions-panel">
+          <h2>Preparation Instructions</h2>
+          <p class="instructions-text" id="recipeDescription"></p>
+        </section>
+      </div>
+    </article>
+
+    <p class="sr-only" id="favStatus" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <a class="brand footer-brand" href="index.html">
+        <span class="brand-icon" aria-hidden="true">🍴</span>
+        <span class="brand-copy"><strong>Recipe<span>Finder</span></strong><small>Good Food • Happy Mood</small></span>
+      </a>
+      <p class="footer-about">RecipeFinder is your go to place for delicious and easy-to-make recipes. Discover, cook, and enjoy the best food experiences.</p>
+      <div>
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="recipes.html">Explore Recipes</a>
+        <a href="favorites.html">Favorites</a>
+      </div>
+      <div>
+        <h3>About Us</h3>
+        <a href="#about">Our Story</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h3>Follow Us</h3>
+        <div class="social-links">
+          <a href="#facebook" aria-label="Facebook">f</a>
+          <a href="#instagram" aria-label="Instagram">◎</a>
+          <a href="#youtube" aria-label="YouTube">▶</a>
         </div>
-    </footer>
+      </div>
+    </div>
+    <div class="container copyright">&copy; 2026 RecipeFinder. All rights reserved.</div>
+  </footer>
 
-    <script>
-        const menuToggle = document.getElementById('menuToggle');
-        const navLinks = document.getElementById('navLinks');
-        if (menuToggle) {
-            menuToggle.addEventListener('click', () => {
-                const isOpen = navLinks.classList.toggle('show');
-                menuToggle.setAttribute('aria-expanded', String(isOpen));
-            });
-        }
-
-        function addToFavorites(id, name, course, image, tagClass) {
-            const FAV_KEY = "recipeFinderUserFavorites";
-            let favorites = JSON.parse(localStorage.getItem(FAV_KEY) || "{}");
-
-            if (!favorites[id]) {
-                favorites[id] = { id, name, course, image, tagClass };
-                localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
-                alert(name + " has been added to your Favorites!");
-            } else {
-                alert(name + " is already in your Favorites.");
-            }
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            if (window.location.hash) {
-                const targetElement = document.querySelector(window.location.hash);
-                if (targetElement) {
-                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            }
-        });
-    </script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/recipe-details.js"></script>
 </body>
 </html>
-
