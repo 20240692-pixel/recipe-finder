@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
-    // This user's favorite rows for this recipe "empty array if none"
+    // this user's favorite rows for this recipe "empty array if none"
     function getMyFavorites() {
         return AppStorage.find('favorites', f =>
             Number(f.userId) === userId && Number(f.recipeId) === recipe.id
