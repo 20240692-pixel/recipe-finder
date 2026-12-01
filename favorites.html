@@ -6,80 +6,32 @@
   <meta name="description" content="View and manage your saved favorite recipes on RecipeFinder.">
   <title>Favorites | RecipeFinder</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/recipes-page.css">
+  <link rel="stylesheet" href="css/recipes-browse.css">
+  <link rel="stylesheet" href="css/details-favorites.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container navbar">
-      <a class="brand" href="index.html" aria-label="RecipeFinder home">
-        <span class="brand-icon" aria-hidden="true">🍴</span>
-        <span class="brand-copy"><strong>Recipe<span>Finder</span></strong><small>Good Food • Happy Mood</small></span>
-      </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="recipes.html">Explore Recipes</a>
-        <a class="active" href="favorites.html">Favorites</a>
-      </nav>
-      <div class="auth-links">
-        <a class="btn btn-outline" href="login.html">Login</a>
-        <a class="btn btn-orange" href="signup.html">Sign Up</a>
-      </div>
-    </div>
-  </header>
 
-  <main>
+  <header class="site-header" id="siteHeader"></header>
+
+  <!-- hidden until js/favorites.js confirms the logged-in user may see this page -->
+  <main id="pageContent" hidden>
     <section class="popular-section container">
       <div class="section-heading">
         <h2><span class="leaf" aria-hidden="true">❧</span> My Saved Favorites</h2>
-        <span class="text-link" id="fav-count-text">3 Recipes Saved</span>
+        <span class="text-link" id="favCount"></span>
       </div>
 
-      <div class="recipe-grid" id="favorites-grid">
-        <article class="recipe-card" id="card-REC-101">
-          <a href="recipe-details.html#pasta" class="card-image">
-            <img src="images/chicken-pasta.jpg" alt="Creamy chicken pasta">
-          </a>
-          <div class="card-content">
-            <span class="tag tag-main">Main Course</span>
-            <h3>Creamy Chicken Pasta</h3>
-            <p style="font-size: 12px; color: var(--muted); margin-bottom: 12px;">ID: REC-101</p>
-            <div style="display: flex; gap: 8px;">
-              <a class="card-button" style="flex: 1;" href="recipe-details.html#pasta">View Recipe <span>→</span></a>
-              <button type="button" class="btn btn-outline" onclick="removeFavorite('REC-101')" style="padding: 0 12px; height: 35px; border-color: #e0b3b0; color: #d9383a; font-size: 12px;" aria-label="Remove">Remove</button>
-            </div>
-          </div>
-        </article>
+      <div class="recipe-grid" id="favoritesGrid"></div>
 
-        <article class="recipe-card" id="card-REC-102">
-          <a href="recipe-details.html#pancakes" class="card-image">
-            <img src="images/pancakes.jpg" alt="Fluffy pancakes topped with berries">
-          </a>
-          <div class="card-content">
-            <span class="tag tag-dessert">Dessert</span>
-            <h3>Fluffy Pancakes</h3>
-            <p style="font-size: 12px; color: var(--muted); margin-bottom: 12px;">ID: REC-102</p>
-            <div style="display: flex; gap: 8px;">
-              <a class="card-button" style="flex: 1;" href="recipe-details.html#pancakes">View Recipe <span>→</span></a>
-              <button type="button" class="btn btn-outline" onclick="removeFavorite('REC-102')" style="padding: 0 12px; height: 35px; border-color: #e0b3b0; color: #d9383a; font-size: 12px;" aria-label="Remove">Remove</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="recipe-card" id="card-REC-103">
-          <a href="recipe-details.html#salad" class="card-image">
-            <img src="images/greek-salad.jpg" alt="Fresh Greek salad">
-          </a>
-          <div class="card-content">
-            <span class="tag tag-appetizer">Appetizer</span>
-            <h3>Greek Salad</h3>
-            <p style="font-size: 12px; color: var(--muted); margin-bottom: 12px;">ID: REC-103</p>
-            <div style="display: flex; gap: 8px;">
-              <a class="card-button" style="flex: 1;" href="recipe-details.html#salad">View Recipe <span>→</span></a>
-              <button type="button" class="btn btn-outline" onclick="removeFavorite('REC-103')" style="padding: 0 12px; height: 35px; border-color: #e0b3b0; color: #d9383a; font-size: 12px;" aria-label="Remove">Remove</button>
-            </div>
-          </div>
-        </article>
+      <div class="empty-results-box" id="emptyBox" hidden>
+        <div class="empty-results-icon" aria-hidden="true">🍲</div>
+        <h3>No Favorites Yet</h3>
+        <p>You have not saved any recipes yet. Browse the recipes and tap Favorite on the ones you like.</p>
+        <a class="btn btn-orange" href="recipes.html">Explore Recipes</a>
       </div>
+
+      <p class="sr-only" id="favStatus" role="status" aria-live="polite"></p>
     </section>
   </main>
 
@@ -114,95 +66,9 @@
     <div class="container copyright">&copy; 2026 RecipeFinder. All rights reserved.</div>
   </footer>
 
-  <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    if (menuToggle) {
-      menuToggle.addEventListener('click', () => {
-        const isOpen = navLinks.classList.toggle('show');
-        menuToggle.setAttribute('aria-expanded', String(isOpen));
-      });
-    }
-
-    const FAV_KEY = "recipeFinderUserFavorites";
-
-    function initFavoritesStorage() {
-      let favorites = JSON.parse(localStorage.getItem(FAV_KEY) || "null");
-      if (!favorites) {
-        favorites = {
-          "REC-101": { id: "REC-101", name: "Creamy Chicken Pasta", course: "Main Course", image: "images/chicken-pasta.jpg", tagClass: "tag tag-main" },
-          "REC-102": { id: "REC-102", name: "Fluffy Pancakes", course: "Dessert", image: "images/pancakes.jpg", tagClass: "tag tag-dessert" },
-          "REC-103": { id: "REC-103", name: "Greek Salad", course: "Appetizer", image: "images/greek-salad.jpg", tagClass: "tag tag-appetizer" }
-        };
-        localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
-      }
-      return favorites;
-    }
-
-    function removeFavorite(id) {
-      let favorites = JSON.parse(localStorage.getItem(FAV_KEY) || "{}");
-      if (favorites[id]) {
-        delete favorites[id];
-        localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
-      }
-
-      const card = document.getElementById('card-' + id);
-      if (card) {
-        card.remove();
-      }
-
-      updateFavoritesCount();
-    }
-
-    function renderFavoritesPage() {
-      let favorites = initFavoritesStorage();
-      const grid = document.getElementById('favorites-grid');
-      grid.innerHTML = "";
-
-      const keys = Object.keys(favorites);
-      if (keys.length === 0) {
-        grid.innerHTML = "<p style='color: var(--muted); grid-column: span 4;'>No favorite recipes saved yet.</p>";
-      } else {
-        keys.forEach(id => {
-          let rec = favorites[id];
-          
-          let detailHash = "pasta";
-          const lowerName = (rec.name || "").toLowerCase();
-          if (rec.id === 'REC-102' || lowerName.includes('pancake')) detailHash = "pancakes";
-          else if (rec.id === 'REC-103' || lowerName.includes('salad')) detailHash = "salad";
-          else if (rec.id === 'REC-104' || lowerName.includes('cake')) detailHash = "cake";
-          else if (rec.id === 'REC-101' || lowerName.includes('pasta')) detailHash = "pasta";
-
-          const card = document.createElement('article');
-          card.className = "recipe-card";
-          card.id = "card-" + rec.id;
-          card.innerHTML = `
-            <a href="recipe-details.html#${detailHash}" class="card-image">
-              <img src="${rec.image || 'images/chicken-pasta.jpg'}" alt="${rec.name}">
-            </a>
-            <div class="card-content">
-              <span class="${rec.tagClass || 'tag tag-main'}">${rec.course || 'Main Course'}</span>
-              <h3>${rec.name}</h3>
-              <p style="font-size: 12px; color: var(--muted); margin-bottom: 12px;">ID: ${rec.id}</p>
-              <div style="display: flex; gap: 8px;">
-                <a class="card-button" style="flex: 1;" href="recipe-details.html#${detailHash}">View Recipe <span>→</span></a>
-                <button type="button" class="btn btn-outline" onclick="removeFavorite('${rec.id}')" style="padding: 0 12px; height: 35px; border-color: #e0b3b0; color: #d9383a; font-size: 12px;" aria-label="Remove">Remove</button>
-              </div>
-            </div>
-          `;
-          grid.appendChild(card);
-        });
-      }
-      updateFavoritesCount();
-    }
-
-    function updateFavoritesCount() {
-      let favorites = JSON.parse(localStorage.getItem(FAV_KEY) || "{}");
-      const count = Object.keys(favorites).length;
-      document.getElementById('fav-count-text').textContent = count + " Recipes Saved";
-    }
-
-    renderFavoritesPage();
-  </script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/favorites.js"></script>
 </body>
 </html>
