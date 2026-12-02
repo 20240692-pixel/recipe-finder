@@ -67,20 +67,20 @@
       </div>
       <div class="recipe-grid">
         <article class="recipe-card">
-          <a href="recipe-details.html" class="card-image"><img src="images/chicken-pasta.jpg" alt="Creamy chicken pasta"></a>
-          <div class="card-content"><span class="tag tag-main">Main Course</span><h3>Creamy Chicken Pasta</h3><a class="card-button" href="recipe-details.html">View Recipe <span>→</span></a></div>
+          <a href="recipe-details.html?id=1" class="card-image"><img src="images/chicken-pasta.jpg" alt="Creamy chicken pasta"></a>
+          <div class="card-content"><span class="tag tag-main">Main Course</span><h3>Creamy Chicken Pasta</h3><a class="card-button" href="recipe-details.html?id=1">View Recipe <span>→</span></a></div>
         </article>
         <article class="recipe-card">
-          <a href="recipe-details.html" class="card-image"><img src="images/pancakes.jpg" alt="Fluffy pancakes topped with berries"></a>
-          <div class="card-content"><span class="tag tag-dessert">Dessert</span><h3>Fluffy Pancakes</h3><a class="card-button" href="recipe-details.html">View Recipe <span>→</span></a></div>
+          <a href="recipe-details.html?id=2" class="card-image"><img src="images/pancakes.jpg" alt="Fluffy pancakes topped with berries"></a>
+          <div class="card-content"><span class="tag tag-dessert">Dessert</span><h3>Fluffy Pancakes</h3><a class="card-button" href="recipe-details.html?id=2">View Recipe <span>→</span></a></div>
         </article>
         <article class="recipe-card">
-          <a href="recipe-details.html" class="card-image"><img src="images/greek-salad.jpg" alt="Fresh Greek salad with tomatoes and cucumber"></a>
-          <div class="card-content"><span class="tag tag-appetizer">Appetizer</span><h3>Greek Salad</h3><a class="card-button" href="recipe-details.html">View Recipe <span>→</span></a></div>
+          <a href="recipe-details.html?id=3" class="card-image"><img src="images/greek-salad.jpg" alt="Fresh Greek salad with tomatoes and cucumber"></a>
+          <div class="card-content"><span class="tag tag-appetizer">Appetizer</span><h3>Greek Salad</h3><a class="card-button" href="recipe-details.html?id=3">View Recipe <span>→</span></a></div>
         </article>
         <article class="recipe-card">
-          <a href="recipe-details.html" class="card-image"><img src="images/chocolate-cake.jpg" alt="A slice of chocolate cake"></a>
-          <div class="card-content"><span class="tag tag-dessert">Dessert</span><h3>Chocolate Cake</h3><a class="card-button" href="recipe-details.html">View Recipe <span>→</span></a></div>
+          <a href="recipe-details.html?id=4" class="card-image"><img src="images/chocolate-cake.jpg" alt="A slice of chocolate cake"></a>
+          <div class="card-content"><span class="tag tag-dessert">Dessert</span><h3>Chocolate Cake</h3><a class="card-button" href="recipe-details.html?id=4">View Recipe <span>→</span></a></div>
         </article>
       </div>
     </section>
@@ -98,13 +98,18 @@
     </div>
     <div class="container copyright">© 2026 RecipeFinder. All rights reserved.</div>
   </footer>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
   <script>
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('show');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('show');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
   </script>
 </body>
 </html>
