@@ -3,45 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - RecipeFinder</title>
+    <title>Sign Up - RecipeFinder</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body class="page-body">
 
-
     <header id="navbar" class="main-header"></header>
 
     <main class="auth-wrapper">
         <div class="auth-card">
-            <h1 class="auth-title">Welcome Back</h1>
-            <p class="auth-subtitle">Please enter your details to log in to your account.</p>
+            <h1 class="auth-title">Create Account</h1>
+            <p class="auth-subtitle">Sign up to start discovering and saving recipes.</p>
 
-            <form id="login-form" class="auth-form">
+            <form id="signup-form" class="auth-form">
                 <div class="form-group">
-                    <label for="login-username">Username</label>
-                    <input type="text" id="login-username" name="username" 
-                           placeholder="Enter your username" required>
+                    <label for="signup-username">Username</label>
+                    <input type="text" id="signup-username" name="username"
+                           placeholder="Choose a username" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="login-password">Password</label>
-                    <input type="password" id="login-password" name="password" 
-                           placeholder="Enter your password" required>
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" name="email"
+                           placeholder="Enter your email" required>
                 </div>
 
-                <p id="login-error" class="auth-error-msg"></p>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" name="password"
+                           placeholder="Create a password" minlength="6" required>
+                </div>
 
-                <button type="submit" class="btn-primary-orange">Login</button>
+                <div class="form-group">
+                    <label for="signup-confirm">Confirm Password</label>
+                    <input type="password" id="signup-confirm" name="confirmPassword"
+                           placeholder="Re-enter your password" minlength="6" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-role">Account Type</label>
+                    <select id="signup-role" name="role" required>
+                        <option value="user" selected>User</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+
+                <p id="signup-error" class="auth-error-msg"></p>
+
+                <button type="submit" class="btn-primary-orange">Sign Up</button>
             </form>
 
             <div class="auth-footer-link">
-                Don't have an account? <a href="signup.html">Sign Up</a>
+                Already have an account? <a href="login.html">Login</a>
             </div>
         </div>
     </main>
 
-    <!-- Footer -->
     <footer class="main-footer">
         <div class="footer-container">
             <div class="footer-brand">
@@ -58,7 +76,7 @@
             <div class="footer-links">
                 <h4>Quick Links</h4>
                 <a href="index.html">Home</a>
-                <a href="recipes.html">Explore Recipes</a>
+                <a href="browse.html">Explore Recipes</a>
                 <a href="favorites.html">Favorites</a>
             </div>
 
@@ -86,6 +104,6 @@
     <script src="js/storage.js"></script>
     <script src="js/auth.js"></script>
     <script src="js/nav.js"></script>
-    <script src="js/login.js"></script>
+    <script src="js/signup.js"></script>
 </body>
 </html>
