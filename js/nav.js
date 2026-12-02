@@ -1,5 +1,4 @@
 // Navigation Bar
-
 function addNavLink(navbar, name, url) {
     const link = document.createElement("a");
 
