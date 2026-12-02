@@ -1,4 +1,3 @@
-
 // Navigation Bar
 
 function addNavLink(navbar, name, url) {
@@ -10,15 +9,28 @@ function addNavLink(navbar, name, url) {
     navbar.appendChild(link);
 }
 
+function getNavContainer() {
+    const header = document.getElementById("navbar");
+    let navLinks = document.querySelector(".nav-links");
+
+    if (!navLinks && header) {
+        navLinks = document.createElement("nav");
+        navLinks.className = "nav-links";
+        header.appendChild(navLinks);
+    }
+
+    return navLinks;
+}
+
 // Build navigation bar
 function renderNavbar() {
-    const navbar = document.querySelector(".nav-links");
+    const navbar = getNavContainer();
 
     if (!navbar) {
         return;
     }
 
-    const user = getSession();
+    const user = typeof getSession === "function" ? getSession() : null;
 
     navbar.textContent = "";
 
