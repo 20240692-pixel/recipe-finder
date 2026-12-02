@@ -10,21 +10,18 @@
   <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
-  <!-- Populated dynamically by js/nav.js -->
   <header class="site-header" id="siteHeader"></header>
 
-  <!-- Hidden until requireRole('admin') passes -->
   <main class="form-page" id="formMain" hidden>
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="admin.html">Dashboard</a> <span aria-hidden="true">›</span> <span id="crumb">Add Recipe</span>
+        <a href="admin-recipes.html">Dashboard</a> <span aria-hidden="true">›</span> <span id="crumb">Add Recipe</span>
       </nav>
 
-      <!-- Shown if ?id= does not exist in storage -->
       <section class="form-card not-found-card" id="notFoundCard" hidden aria-live="polite">
         <h1>Recipe Not Found</h1>
         <p>The recipe you are trying to edit does not exist or may have been deleted.</p>
-        <a class="btn btn-orange" href="admin.html">Back to Admin Dashboard</a>
+        <a class="btn btn-orange" href="admin-recipes.html">Back to Admin Dashboard</a>
       </section>
 
       <div class="form-card" id="formCard">
@@ -36,8 +33,7 @@
           </p>
         </div>
 
-        <!-- NOTE: No novalidate attribute; HTML5 validation stays active -->
-        <form id="recipe-form" action="admin.html" method="post">
+        <form id="recipe-form" action="admin-recipes.html" method="post">
           <div class="form-group" id="recipeIdGroup" hidden>
             <label for="recipeId">Recipe ID</label>
             <input type="text" id="recipeId" name="recipe_id" readonly aria-describedby="idHint">
@@ -80,7 +76,6 @@
               <span></span>
             </div>
 
-            <!-- Populated with 1 initial row (Add mode) or stored rows (Edit mode) by JS -->
             <div id="ingredientList"></div>
 
             <button type="button" class="btn btn-outline btn-add" id="addIngredientBtn">＋ Add ingredient</button>
@@ -102,7 +97,7 @@
           <div class="form-actions">
             <button type="button" class="btn btn-danger" id="deleteRecipeBtn" hidden>Delete Recipe</button>
             <span class="spacer"></span>
-            <a class="btn btn-outline" href="admin.html">Cancel</a>
+            <a class="btn btn-outline" href="admin-recipes.html">Cancel</a>
             <button type="submit" class="btn btn-orange" id="submitBtn">Save Recipe</button>
           </div>
         </form>
@@ -110,7 +105,6 @@
     </div>
   </main>
 
-  <!-- Confirmation Dialog when deleting from Edit mode -->
   <dialog class="confirm-dialog" id="deleteDialog" aria-labelledby="deleteDialogTitle" aria-describedby="deleteDialogDesc">
     <h2 id="deleteDialogTitle">Delete Recipe</h2>
     <p id="deleteDialogDesc"></p>
@@ -127,7 +121,7 @@
         <span class="brand-copy"><strong>Recipe<span>Finder</span></strong><small>Good Food • Happy Mood</small></span>
       </a>
       <p class="footer-about">RecipeFinder is your go-to place for delicious and easy-to-make recipes. Discover, cook, and enjoy the best food experiences.</p>
-      <div><h3>Quick Links</h3><a href="index.html">Home</a><a href="admin.html">Dashboard</a><a href="add-edit-recipe.html">Add Recipe</a></div>
+      <div><h3>Quick Links</h3><a href="index.html">Home</a><a href="admin-recipes.html">Dashboard</a><a href="add-edit-recipe.html">Add Recipe</a></div>
       <div><h3>About Us</h3><a href="#about">Our Story</a><a href="#contact">Contact Us</a><a href="#faq">FAQ</a></div>
       <div><h3>Follow Us</h3><div class="social-links"><a href="#facebook" aria-label="Facebook">f</a><a href="#instagram" aria-label="Instagram">◎</a><a href="#youtube" aria-label="YouTube">▶</a></div></div>
     </div>
