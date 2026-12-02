@@ -1,7 +1,3 @@
-/* =====================================================
-   recipes.js: Recipe browse and search page (users only)
-   Uses: AppStorage (js/storage.js) and the session helpers (js/auth.js).
-   ===================================================== */
 
 (function () {
     "use strict";
@@ -15,6 +11,32 @@
         "Appetizer": "🥗",
         "Main Course": "🍝",
         "Dessert": "🍰"
+    };
+    var NAME_IMAGE_MAP = {
+        "creamy chicken pasta": "chicken-pasta.jpg",
+        "chicken pasta": "chicken-pasta.jpg",
+        "fluffy pancakes": "pancakes.jpg",
+        "pancakes": "pancakes.jpg",
+        "greek salad": "greek-salad.jpg",
+        "chocolate cake": "chocolate-cake.jpg",
+        "classic beef burger": "burger.jpg",
+        "beef burger": "burger.jpg",
+        "burger": "burger.jpg",
+        "crispy fries": "fries.jpg",
+        "fries": "fries.jpg",
+        "crispy fried chicken": "fried chicken.jpg",
+        "fried chicken": "fried chicken.jpg",
+        "berry cheesecake": "cheesecake.jpg",
+        "cheesecake": "cheesecake.jpg",
+        "pasta": "pasta.jpg",
+        "pizza": "pizza.jpg",
+        "salad": "salad.jpg",
+        "steak": "steak.jpg"
+    };
+    var COURSE_DEFAULT_IMAGE = {
+        "Appetizer": "greek-salad.jpg",
+        "Main Course": "chicken-pasta.jpg",
+        "Dessert": "chocolate-cake.jpg"
     };
     var INGREDIENTS_SHOWN = 3;
     var DESCRIPTION_MAX = 110;
@@ -32,9 +54,6 @@
     var emptyResetBtn = document.getElementById("emptyResetBtn");
     var favStatus = document.getElementById("favStatus");
 
-    /* ---------- Session (auth.js) ----------
-       The team has not agreed yet how auth.js is exposed, so this accepts
-       window.AppAuth, window.Auth, or plain global functions. */
     function getAuth() {
         var a = window.AppAuth || window.Auth;
         if (a && typeof a.getSession === "function") { return a; }
@@ -44,7 +63,6 @@
         return null;
     }
 
-    // Page guard: runs first. A guest or an admin is sent away by requireRole.
     function guardPasses() {
         var auth = getAuth();
         if (!auth) {
@@ -64,7 +82,6 @@
         return session && session.id != null ? Number(session.id) : null;
     }
 
-    /* ---------- Helpers ---------- */
     function el(tag, className, text) {
         var node = document.createElement(tag);
         if (className) { node.className = className; }
@@ -85,9 +102,48 @@
         return text.length > DESCRIPTION_MAX ? text.slice(0, DESCRIPTION_MAX).trim() + "…" : text;
     }
 
-    /* ---------- Search ----------
-       Every filled filter must match. Empty filters are ignored,
-       so an empty search shows all recipes. */
+    function resolveImageFile(recipe) {
+        if (recipe && recipe.image && String(recipe.image).trim()) {
+            return String(recipe.image).trim();
+        }
+        var key = normalize(recipe && recipe.name);
+        if (key && NAME_IMAGE_MAP[key]) {
+            return NAME_IMAGE_MAP[key];
+        }
+        if (recipe && recipe.course && COURSE_DEFAULT_IMAGE[recipe.course]) {
+            return COURSE_DEFAULT_IMAGE[recipe.course];
+        }
+        return "";
+    }
+
+    function getImageSrc(recipe) {
+        var file = resolveImageFile(recipe);
+        if (!file) { return ""; }
+        var path = file.indexOf("images/") === 0 ? file : "images/" + file;
+        return encodeURI(path);
+    }
+
+    function buildCardMedia(recipe, course) {
+        var fallback = el("span", "card-placeholder", COURSE_ICON[course] || "🍽️");
+        var src = getImageSrc(recipe);
+        if (!src) {
+            return fallback;
+        }
+        var img = document.createElement("img");
+        img.src = src;
+        img.alt = String(recipe.name || "Recipe");
+        img.style.width = "100%";
+        img.style.height = "100%";
+        img.style.objectFit = "cover";
+        img.style.display = "block";
+        img.addEventListener("error", function () {
+            if (img.parentNode) {
+                img.replaceWith(fallback);
+            }
+        });
+        return img;
+    }
+
     function readFilters() {
         return {
             name: normalize(nameInput.value),
@@ -112,7 +168,6 @@
         return true;
     }
 
-    /* ---------- Cards ---------- */
     function setSaved(button, saved) {
         button.classList.toggle("is-saved", saved);
         button.setAttribute("aria-pressed", String(saved));
@@ -130,7 +185,7 @@
         imageLink.href = "recipe-details.html?id=" + encodeURIComponent(recipe.id);
         imageLink.tabIndex = -1;
         imageLink.setAttribute("aria-hidden", "true");
-        imageLink.appendChild(el("span", "card-placeholder", COURSE_ICON[course] || "🍽️"));
+        imageLink.appendChild(buildCardMedia(recipe, course));
         card.appendChild(imageLink);
 
         var body = el("div", "card-content");
@@ -174,7 +229,6 @@
         return card;
     }
 
-    /* ---------- Render the list ---------- */
     function render() {
         var total = AppStorage.getAll("recipes").length;
         var filters = readFilters();
@@ -208,13 +262,11 @@
         }
     }
 
-    /* ---------- Favorites (stored in the favorites table) ---------- */
     function toggleFavorite(button) {
         var userId = currentUserId();
         var recipeId = Number(button.dataset.id);
         if (userId === null) { return; }
 
-        // the recipe may have been deleted by an admin in the meantime
         if (!AppStorage.getById("recipes", recipeId)) {
             render();
             return;
@@ -235,7 +287,6 @@
         }
     }
 
-    /* ---------- Start ---------- */
     function clearFilters() {
         form.reset();
         render();
@@ -265,7 +316,6 @@
         ingredientInput.addEventListener("input", render);
         courseSelect.addEventListener("change", render);
 
-        // the browser clears the fields after the reset event, so wait one tick
         form.addEventListener("reset", function () { setTimeout(render, 0); });
         emptyResetBtn.addEventListener("click", clearFilters);
 
