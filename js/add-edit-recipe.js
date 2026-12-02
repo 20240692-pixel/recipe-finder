@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Update this single constant if your team uses 'admin.html' instead of 'admin-recipes.html'
   const ADMIN_LIST_PAGE = 'admin-recipes.html';
 
   const Store = window.AppStorage;
@@ -37,7 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return true;
   }
 
-  // 1. Page guard runs before revealing form content
   if (!guardAdmin()) {
     return;
   }
